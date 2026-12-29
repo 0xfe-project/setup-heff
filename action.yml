@@ -1,0 +1,38 @@
+name: Setup heff
+description: Install heff from its release, and the zig it builds with.
+author: 0xfe-project
+branding:
+  icon: download
+  color: yellow
+
+inputs:
+  version:
+    description: The version to install, such as "0.9.0". Without it, the version that package-file names.
+    required: false
+  package-file:
+    description: The package.hf to read the version from.
+    required: false
+    default: package.hf
+  zig-version:
+    description: The zig that heff builds programs with.
+    required: false
+    default: 0.17.1
+
+outputs:
+  version:
+    description: The version installed, such as "0.9.0".
+    value: ${{ steps.install.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - uses: mlugg/setup-zig@v2
+      with:
+        version: ${{ inputs.zig-version }}
+    - id: install
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        PACKAGE: ${{ inputs.package-file }}
+        INSTALL: ${{ github.action_path }}/install.sh
+      run: bash "$INSTALL"

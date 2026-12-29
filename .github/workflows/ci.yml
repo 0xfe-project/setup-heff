@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+          - os: ubuntu-24.04
+            version: 0.8.4
+          - os: ubuntu-24.04-arm
+          - os: macos-latest
+          - os: windows-latest
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./
+        id: heff
+        with:
+          package-file: fixture/package.hf
+          version: ${{ matrix.version }}
+      - run: heff version | grep -Fx "heff $EXPECTED"
+        env:
+          EXPECTED: ${{ matrix.version || '0.9.0' }}
+      - run: test "$INSTALLED" = "$EXPECTED"
+        env:
+          INSTALLED: ${{ steps.heff.outputs.version }}
+          EXPECTED: ${{ matrix.version || '0.9.0' }}
+      - run: |
+          mkdir hello && cd hello
+          heff init .
+          heff build
+          .heff/bin/hello
+
+  refused:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./
+        id: missing
+        continue-on-error: true
+        with:
+          package-file: nowhere/package.hf
+      - uses: ./
+        id: unknown
+        continue-on-error: true
+        with:
+          version: 0.0.0
+      - run: test "$MISSING $UNKNOWN" = "failure failure"
+        env:
+          MISSING: ${{ steps.missing.outcome }}
+          UNKNOWN: ${{ steps.unknown.outcome }}
