@@ -44,7 +44,7 @@ else
 fi
 
 if [ "$archive" = zip ]; then
-  unzip -q "$name.$archive"
+  "$(cygpath "$SYSTEMROOT")/System32/tar.exe" -xf "$name.$archive"
 else
   tar -xzf "$name.$archive"
 fi
