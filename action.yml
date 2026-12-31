@@ -7,7 +7,7 @@ branding:
 
 inputs:
   version:
-    description: The version to install, such as "0.9.0". Without it, the version that package-file names.
+    description: The version to install, such as "0.9.3". Without it, the version that package-file names.
     required: false
   package-file:
     description: The package.hf to read the version from.
@@ -20,7 +20,7 @@ inputs:
 
 outputs:
   version:
-    description: The version installed, such as "0.9.0".
+    description: The version installed, such as "0.9.3".
     value: ${{ steps.install.outputs.version }}
 
 runs:

@@ -10,7 +10,7 @@ the zig it builds programs with.
 - run: heff test
 ```
 
-The version is the one `package.hf` names, `heff = "0.9.0"`, so it is said in
+The version is the one `package.hf` names, `heff = "0.9.3"`, so it is said in
 one place. Each release is checked against its `SHA256SUMS`.
 
 | Input          | Default      |                                              |

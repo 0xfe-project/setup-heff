@@ -33,11 +33,11 @@ jobs:
           version: ${{ matrix.version }}
       - run: heff version | grep -Fx "heff $EXPECTED"
         env:
-          EXPECTED: ${{ matrix.version || '0.9.0' }}
+          EXPECTED: ${{ matrix.version || '0.9.3' }}
       - run: test "$INSTALLED" = "$EXPECTED"
         env:
           INSTALLED: ${{ steps.heff.outputs.version }}
-          EXPECTED: ${{ matrix.version || '0.9.0' }}
+          EXPECTED: ${{ matrix.version || '0.9.3' }}
       - run: |
           mkdir hello && cd hello
           heff init .
